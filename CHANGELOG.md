@@ -1,54 +1,24 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — trace correlation checkpoint completed
+
+- Added 5 schema validation test functions in `crates/openshell-ocsf/tests/schema_validation.rs` that verify events validate against the vendored OCSF 1.8 Trace profile schema with and without trace context
+- Verified all acceptance criteria for `ocsf-trace-correlation` are satisfied:
+  - Events inside sampled OTel spans include `trace.uid` (32 lowercase hex) and `trace` in `metadata.profiles`
+  - Events without active sampled span omit the `trace` object and profile
+  - `openshell-ocsf` has no OpenTelemetry dependency (extractor pattern)
+  - Trace profile schema is vendored with validation coverage
+- No breaking changes; `trace` object remains optional across all OCSF versions
+- Downgrade logic correctly preserves trace for 1.8 and strips for 1.3/1.1
+- Updated `PLAN.md` and `STATUS.md` to reflect checkpoint completion
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.6.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.5.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.4.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.3.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.2.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.1.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.0.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-### Added
-
-- **OCSF trace correlation** (`ocsf-trace-correlation`):
-  - `TraceContext` type with W3C trace ID validation (32 lowercase hex chars)
-  - Builder `trace_context()` setter adds `trace.uid` and `trace` profile to events
-  - Automatic trace context injection via `register_trace_extractor()` and `ocsf_emit!` macro
-  - Downgrade stripping of `trace` object and `trace` profile for OCSF 1.3 and 1.1
-  - Vendored OCSF 1.8 Trace profile schema (`schemas/trace_profile/`)
-  - `openshell-otel::extract_sampled_trace_context()` extracts active sampled OTel span trace ID
-  - `openshell-supervisor-network::with_deny_span()` / `emit_deny_event()` for INFO-level deny spans
-
-### Tests
-
-- 41 tests passing across all crates
-- Trace correlation: events with/without trace, explicit vs auto injection, invalid trace handling
-- Downgrade: preserves trace for 1.8, strips for 1.3/1.1, preserves other profiles
-- Deny span: reason display, policy name, destination, span emission
 
 ---
 
