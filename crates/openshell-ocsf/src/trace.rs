@@ -85,3 +85,12 @@ mod tests {
         assert_eq!(json, r#"{"uid":"0af7651916cd43dd8448eb211c80319c"}"#);
     }
 }
+
+
+    #[test]
+    fn test_trace_context_digits_only() {
+        # All-digit trace ID should be valid (digits are valid hex characters)
+        let ctx = TraceContext::new("00000000000000000000000000000000".to_string());
+        assert!(ctx.is_valid(), "all-digit trace ID should be valid");
+        assert_eq!(ctx.uid, "00000000000000000000000000000000");
+    }

@@ -1,6 +1,11 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
+- Added test verifying all-digit W3C trace IDs (32 chars 0-9) are accepted as valid
 
 Partial code published for continued development. Known issues: STATUS.md.
 
