@@ -8,7 +8,8 @@ pub fn extract_sampled_trace_context() -> Option<TraceContext> {
 
     let otel_cx = OpenTelemetrySpanExt::context(&span);
 
-    let otel_span_context = otel_cx.span().span_context().cloned();
+    let span = otel_cx.span();
+    let otel_span_context = span.span_context();
 
     if !otel_span_context.is_valid() {
         return None;
