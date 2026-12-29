@@ -89,7 +89,7 @@ mod tests {
 
     #[test]
     fn test_trace_context_digits_only() {
-        # All-digit trace ID should be valid (digits are valid hex characters)
+        // All-digit trace ID should be valid (digits are valid hex characters)
         let ctx = TraceContext::new("00000000000000000000000000000000".to_string());
         assert!(ctx.is_valid(), "all-digit trace ID should be valid");
         assert_eq!(ctx.uid, "00000000000000000000000000000000");
